@@ -17,18 +17,25 @@
 #  El menú principal, main(), llama a cada una según la opción.
 # ==============================================================
 
-from calificaciones import (LIMITE_ALUMNOS, registrar_alumno,nombre_repetido,validar_calificacion,
-                            calcular_promedio, obtener_estatus, fila_reporte, promedio_grupal,
-                            lista_ordenada, linea_lista, buscar_alumno, alumnos_sin_calificar, 
-                            alumnos_en_riesgo, ENCABEZADO_REPORTE, filas_reporte, estadisticas)
+from calificaciones import (LIMITE_ALUMNOS, registrar_alumno,nombre_repetido,
+                            validar_calificacion, calcular_promedio, obtener_estatus, 
+                            fila_reporte, promedio_grupal, lista_ordenada, linea_lista,
+                            buscar_alumno, alumnos_sin_calificar, alumnos_en_riesgo, 
+                            ENCABEZADO_REPORTE, filas_reporte, estadisticas, corregir_calificacion)
     
 from almacen import RUTA_DATOS, guardar_datos, cargar_datos, RUTA_REPORTE, exportar_csv
+from almacen import RUTA_EJEMPLO
+import sys
+
 NOMBRE_APP = "CalifiApp"
 OBJETIVO = "Registrar y consultar las calificaciones de un grupo desde la consola"
 PARCIALES = 3
 
 alumnos = []          # HU-01: nombres de los alumnos del grupo
 calificaciones = {}   # HU-02: nombre -> [parcial 1, parcial 2, parcial 3]
+ 
+# Modo ejemplo: python src/main.py --ejemplo  (carga datos de práctica y NO guarda)
+MODO_EJEMPLO = "--ejemplo" in sys.argv
 
 
 # HU-01 Registrar alumnos
@@ -69,6 +76,17 @@ def opcion_capturar():
                 parciales.append(calificacion)
         calificaciones[nombre] = parciales
 
+
+# Refactorización (Sprint 3): un solo lugar revisa si ya hay calificaciones.
+# Antes este aviso estaba copiado en 5 opciones.
+def sin_calificaciones():
+    if len(calificaciones) == 0:
+        print("\nPrimero captura calificaciones (opción 2).")
+        return True
+    return False
+ 
+
+
 # Refactorización (PG7): un solo lugar calcula los promedios del grupo.
 # Regresa una lista de parejas (nombre, promedio) de los alumnos
 # que ya tienen calificaciones. La usan HU-03 y HU-04.
@@ -83,8 +101,7 @@ def promedios_del_grupo():
 
 # HU-03 Calcular promedio y estatus
 def opcion_promedios():
-    if len(calificaciones) == 0:
-        print("\nPrimero captura calificaciones (opción 2).")
+    if sin_calificaciones():
         return
     print("\nPROMEDIO Y ESTATUS")
     for nombre, promedio in promedios_del_grupo():
@@ -93,8 +110,7 @@ def opcion_promedios():
 
 # HU-04 Mostrar reporte del grupo
 def opcion_reporte():
-    if len(calificaciones) == 0:
-        print("\nPrimero captura calificaciones (opción 2).")
+    if sin_calificaciones():
         return
     print("\nREPORTE DEL GRUPO")
     print("-" * 50)
@@ -146,44 +162,34 @@ def opcion_consultar():
     promedio = calcular_promedio(parciales)
     print(" Promedio:", promedio, obtener_estatus(promedio))
 
-# HU-10 Estadísticas del grupo
-def opcion_estadisticas():
-    if len(calificaciones) == 0:
-        print("\nPrimero captura calificaciones (opción 2).")
-        return
-    datos = estadisticas(calificaciones)
-    print("\nESTADÍSTICAS DEL GRUPO")
-    print("-" * 50)
-    print("Alumnos con calificaciones:", datos["total"])
-    print("Aprobados:", datos["aprobados"], "  Reprobados:", datos["reprobados"])
-    print("Porcentaje de aprobación:", datos["porcentaje"], "%")
-    print("Promedio grupal:", datos["promedio_grupal"])
-    print("Promedio más alto:", datos["mas_alto"][0], "con", datos["mas_alto"][1])
-    print("Promedio más bajo:", datos["mas_bajo"][0], "con", datos["mas_bajo"][1])
-    print("-" * 50)
+
  
- 
-
-
-
 # HU-07 Guardar y cargar los datos
 def guardar():
+    if MODO_EJEMPLO:
+        print("  (Modo ejemplo: no se guarda nada, tus datos reales están a salvo)")
+        return
     guardar_datos(RUTA_DATOS, alumnos, calificaciones)
     print("  (Datos guardados en data/califiapp.json)")
 
 def iniciar_datos():
-    datos = cargar_datos(RUTA_DATOS)
+    if MODO_EJEMPLO:
+        ruta, nombre_archivo = RUTA_EJEMPLO, "data/ejemplo_grupo.json"
+        print("*** MODO EJEMPLO: datos de práctica, no se guarda nada ***")
+    else:
+        ruta, nombre_archivo = RUTA_DATOS, "data/califiapp.json"
+    datos = cargar_datos(ruta)
+
     if datos is None:
-        print("¡Cuidado! data/califiapp.json está dañado. CalifiApp inicia vacía.")
+        print("¡Cuidado!", nombre_archivo, "está dañado. CalifiApp inicia vacía.")
         return
     alumnos.extend(datos["alumnos"])
     calificaciones.update(datos["calificaciones"])
-    print("Se cargaron", len(alumnos), "alumnos de data/califiapp.json")
+    print("Se cargaron", len(alumnos), "alumnos de", nombre_archivo)
 
 # HU-08 Ver alumnos en riesgo
 def opcion_riesgo():
-    if len(calificaciones) == 0:
-        print("\nPrimero captura calificaciones (opción 2).")
+    if sin_calificaciones():
         return
     print("\nALUMNOS EN RIESGO (promedio menor a 6)")
     print("-" * 50)
@@ -197,8 +203,7 @@ def opcion_riesgo():
 
 # HU-09 Exportar el reporte a CSV
 def opcion_exportar():
-    if len(calificaciones) == 0:
-        print("\nPrimero captura calificaciones (opción 2).")
+    if sin_calificaciones():
         return
     filas = filas_reporte(calificaciones)
     if exportar_csv(RUTA_REPORTE, ENCABEZADO_REPORTE, filas):
@@ -206,6 +211,41 @@ def opcion_exportar():
         print("Ábrelo con doble clic: se abre en Excel.")
     else:
         print("\nNo se pudo exportar: cierra reporte_grupo.csv en Excel y vuelve a intentar.")
+
+
+# HU-10 Estadísticas del grupo
+def opcion_estadisticas():
+    if sin_calificaciones():
+        return
+    datos = estadisticas(calificaciones)
+    print("\nESTADÍSTICAS DEL GRUPO")
+    print("-" * 50)
+    print("Alumnos con calificaciones:", datos["total"])
+    print("Aprobados:", datos["aprobados"], "  Reprobados:", datos["reprobados"])
+    print("Porcentaje de aprobación:", datos["porcentaje"], "%")
+    print("Promedio grupal:", datos["promedio_grupal"])
+    print("Promedio más alto:", datos["mas_alto"][0], "con", datos["mas_alto"][1])
+    print("Promedio más bajo:", datos["mas_bajo"][0], "con", datos["mas_bajo"][1])
+    print("-" * 50)
+
+# HU-11 Corregir una calificación
+def opcion_corregir():
+    if sin_calificaciones():
+        return
+    texto = input("\nNombre del alumno: ")
+    nombre = buscar_alumno(alumnos, texto)
+    if nombre is None or nombre not in calificaciones:
+        print("  No encontré calificaciones de", texto.strip(), "(revisa la opción 5).")
+        return
+    print("  Calificaciones actuales de", nombre + ":", calificaciones[nombre])
+    parcial = input("  ¿Qué parcial corriges (1, 2 o 3)? ")
+    nueva = input("  Nueva calificación (0 a 10): ")
+    if corregir_calificacion(calificaciones, nombre, parcial, nueva):
+        print("  Corregido:", calificaciones[nombre])
+    else:
+        print("  No se corrigió: el parcial va de 1 a 3 y la calificación de 0 a 10.")
+ 
+ 
 
 # ==============================================================
 #  Menú principal
@@ -218,15 +258,16 @@ def main():
         print("=" * 50)
         print("  " + NOMBRE_APP + " - " + OBJETIVO)
         print("=" * 50)
-        print("  1. Registrar alumnos             (HU-01)")
-        print("  2. Capturar calificaciones       (HU-02)")
-        print("  3. Calcular promedio y estatus   (HU-03)")
-        print("  4. Mostrar reporte del grupo     (HU-04)")
-        print("  5. Ver lista del grupo           (HU-05)")
-        print("  6. Consultar a un alumno         (HU-06)")
-        print("  7. Ver alumnos en riesgo         (HU-07)")
-        print("  8. Exportar reporte a Excel      (HU-08)")
-        print("  9. Exportar reporte a Excel      (HU-08)")
+        print("  1.  Registrar alumnos             (HU-01)")
+        print("  2.  Capturar calificaciones       (HU-02)")
+        print("  3.  Calcular promedio y estatus   (HU-03)")
+        print("  4.  Mostrar reporte del grupo     (HU-04)")
+        print("  5.  Ver lista del grupo           (HU-05)")
+        print("  6.  Consultar a un alumno         (HU-06)")
+        print("  7.  Ver alumnos en riesgo         (HU-07)")
+        print("  8.  Exportar reporte a Excel      (HU-09)")
+        print("  9.  Estadísticas del grupo        (HU-10)")
+        print("  10. Corregir calificación         (HU-11)")
         print("  0. Salir")
         print("-" * 50)
 
@@ -252,10 +293,13 @@ def main():
             opcion_exportar()
         elif opcion == "9":
             opcion_estadisticas()
+        elif opcion == "10":
+            opcion_corregir()
+            guardar()
         elif opcion == "0":
             print("Gracias por usar " + NOMBRE_APP + ". ¡Hasta pronto!")
         else:
-            print("\nOpción no válida. Escribe un número del 0 al 9.")
+            print("\nOpción no válida. Escribe un número del 0 al 10.")
 
         if opcion != "0":
             input("\nPresiona ENTER para volver al menú...")

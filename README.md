@@ -14,6 +14,49 @@ CBTIS No. 200 · Programación · 3AM PRG · Docente: Mtro. Omar Torres Sánchez
 | Equipo de desarrollo | Blas Israel Bautista Sánchez |
 
 Tablero del proyecto: (https://github.com/bautistasanchezbamprg25-dev/CalifiApp)
+## Requisitos
+ 
+- Windows 10 u 11 con **Python 3.10 o más reciente** (comprueba con `python --version`).
+- No necesita internet ni librerías externas: solo usa la biblioteca estándar de Python (`json`, `csv`, `os`, `sys`, `unittest`).
+- Excel (o cualquier hoja de cálculo) para abrir el reporte exportado.
+ 
+## Instalación paso a paso (en una computadora nueva)
+ 
+1. Copia la carpeta **califiapp** a **Documentos** (o extrae el ZIP ahí).
+2. Abre PowerShell **dentro de la carpeta califiapp**.
+3. Crea el entorno virtual (solo la primera vez):
+ 
+```
+python -m venv .venv
+```
+ 
+4. Actívalo. Si PowerShell dice que "la ejecución de scripts está deshabilitada", escribe primero la segunda línea:
+ 
+```
+.venv\Scripts\Activate.ps1
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+``` 
+Al activarlo, la línea empieza con **(.venv)**.
+ 
+5. Instala los requisitos (no descarga nada, pero deja el ritual listo para el futuro):
+ 
+```
+pip install -r requirements.txt
+```
+ 
+## Cómo ejecutar
+ 
+```
+python src/main.py
+```
+ 
+Modo de práctica, con 8 alumnos de ejemplo y **sin guardar nada** (tus datos reales no se tocan):
+ 
+```
+python src/main.py --ejemplo
+```
+ 
+Si `python` no se reconoce, usa `py` en lugar de `python`.
 
 ## Historias de usuario terminadas
 
