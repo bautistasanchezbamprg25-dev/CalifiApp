@@ -3,17 +3,20 @@
 #  Submódulo 2: Aplica metodologías ágiles para el desarrollo de software
 #  CBTIS 200 - 3AM PGR
 #
-#  Versión de la Práctica guiada 6: HU-01 a HU-04 TERMINADAS.
-#  La lógica vive en calificaciones.py (probada con 12 pruebas);
-#  aquí solo está el menú que habla con el usuario.
+#  Versión del Sprint 3 (Práctica guiada 10): HU-01 a HU-11.
+#  La lógica vive en calificaciones.py, el disco solo lo toca 
+#  almacen.py (38 pruebas en total); aquí solo está el menú.
 #  Ejecútalo desde la carpeta califiapp con:  python src/main.py
-#
+#  Modo de práctica (no guarda):   python src/main.py --ejemplo
+#  
 #  Organización (una función por historia de usuario):
 #    opcion_registrar()  -> HU-01     opcion_capturar()  -> HU-02
 #    opcion_promedios()  -> HU-03     opcion_reporte()   -> HU-04
 #    opcion_lista()      -> HU-05     opcion_consultar() -> HU-06
 #    iniciar_datos() y guardar()      -> HU-07
-#    opcion_riesgo()     -> HU-08
+#    opcion_riesgo()     -> HU-08     opcion_exportar()  -> HU-09
+#    opcion_estadisticas() -> HU-10   opcion_corregir()  -> HU-11
+
 #  El menú principal, main(), llama a cada una según la opción.
 # ==============================================================
 

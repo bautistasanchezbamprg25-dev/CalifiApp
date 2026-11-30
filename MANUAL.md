@@ -17,19 +17,19 @@ Para el docente que usa CalifiApp. No necesitas saber programar.
 |--------|----------|-------------|
 | 1. Registrar alumnos | Da de alta a tus alumnos (máximo 30, sin repetir nombres). | Escribe un nombre y Enter. Para terminar, deja el nombre vacío. |
 | 2. Capturar calificaciones | Pide los 3 parciales solo de los que aún no tienen. | Escribe cada calificación de 0 a 10 (puedes usar 8.5). |
-| 3. Calcular promedio y estatus | Muestra a los alumnos con un promedio menor 6 ordenados de menor a mayor | Elegir la opcion 7 del menú |
-| 4. Mostrar reporte del grupo | | |
-| 5. Ver lista del grupo | | |
-| 6. Consultar a un alumno | | |
-| 7. Ver alumnos en riesgo | | |
-| 8. Exportar reporte a Excel | | |
-| 9. Estadísticas del grupo | | |
-| 10. Corregir una calificación | | |
-| 0. Salir | | |
+| 3. Calcular promedio y estatus | Calcula el promedio de cada alumno y muestra s cada alumno | Elegir la opción 3, toma las cañificaciones regsitradas anterioirmente |
+| 4. Mostrar reporte del grupo | Muetsra inofrmación organizada sobre el grupo, incluyendo nombre de cada alumno, pormedios y esatus, inluyendo tambien el promedio general del grupo y el número de alumnos registardos | Seleccionar la opcion 4, tomará la información antes registarda |
+| 5. Ver lista del grupo | Te muestra una lista con los alumnos resgitrados | Elegir ocpión 5, tomará los alumnos regsitrados |
+| 6. Consultar a un alumno | Seleciona un alumno para mostrar sus calificaciones de cada parcial, su promedio general y el estatus | Selleciona la ocpion 6, ingresa el nombre algún alumno registrado |
+| 7. Ver alumnos en riesgo | Muestra a los alumnos con un promedio menor 6 ordenados de menor a mayor | Elegir la opcion 7 del menú |
+| 8. Exportar reporte a Excel | Crea un reporte en Excel con todos los alumnos y sus promedios ordenados de menor al mayor | Elegir la opcion 8, abrir la carpeta data y dar doble clic en reporte_grupo.csv |
+| 9. Estadísticas del grupo | Nos muestra cuantos de los alumnos aprobaron y a los que reprobaron, el porcentaje de aprobación, el promedio grupal y los promedios más altos y más bajos  | Elegir la opcion 9 del menú |
+| 10. Corregir una calificación | Nos deja modificar la calificacion de un parcial de un alumno sin tener que borrar o capturar a todo el grupo | Elegir la opción 10, escribimos el nombre del alumno, seleccionamos el parcial y modificamos la calificacion del 0 al 10 |
+| 0. Salir | Finaliza el programa | Elegir ocpión 0 |
 
 ## 3. ¿Dónde quedan mis datos?
 
-- ______________________________________________
+- En el archivo .json creado automáticamnete, guardado en la carpte data de CalifiApp
 
 ## 4. Si algo sale mal
 
