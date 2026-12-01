@@ -1,7 +1,6 @@
 # Manual de usuario de CalifiApp
 
 Para el docente que usa CalifiApp. No necesitas saber programar.
-(PLANTILLA: complétala en la Etapa 13 de la Práctica guiada 10)
 
 ## 1. Abrir CalifiApp
 
@@ -35,6 +34,7 @@ Para el docente que usa CalifiApp. No necesitas saber programar.
 
 | Mensaje | Qué hacer |
 |---------|-----------|
-| | |
-| | |
-| | |
+| Opción no válida. Escribe un número del 0 al 10.| Solo puedes sellecionar las ocpiones que vienen en califiapp |
+|  No encontré a <alumno consultado> en el grupo. Revisa la lista (opción 5). | Revisa que se haya ingresado bien el nombre o le falta algún acento |
+| ¡Cuidado! <nombre del archivo> está dañado. CalifiApp inicia vacía. | El archivo .json fue remplazado, revisa que no haya nigún error en el archivo y vuelve a ejecutar el programa |
+| No se pudo exportar: cierra reporte_grupo.csv en Excel y vuelve a intentar. | El sistema detecta que ya tienees un archivo de reporte abierto, cierralo y vuelve a exportar el reporte |
